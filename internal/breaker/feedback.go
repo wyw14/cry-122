@@ -14,7 +14,8 @@ func (c *Controller) Accept(receipt model.Receipt) (Command, error) {
 	command, ok := c.commands[receipt.Token.ID]
 	if !ok || command.State != CommandPending {
 		for _, candidate := range c.commands {
-			if candidate.State == CommandPending && candidate.Token.PotID == receipt.Token.PotID && candidate.Token.Hole == receipt.Token.Hole {
+			if candidate.State == CommandPending && candidate.Token.CycleID == receipt.Token.CycleID &&
+				candidate.Token.PotID == receipt.Token.PotID && candidate.Token.Hole == receipt.Token.Hole {
 				command = candidate
 				ok = true
 				break
