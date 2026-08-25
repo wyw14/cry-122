@@ -35,11 +35,11 @@ func (s *Service) Retry(potID string, intervention model.Revision, startSequence
 	}
 	incident.State = IncidentRecovering
 	incident.Intervention = intervention
-	incident.StartSequence = 0
+	incident.StartSequence = startSequence
 	incident.UpdatedAt = s.now().UTC()
 	s.incidents[potID] = incident
 	s.mu.Unlock()
-	s.windows.Bind(potID, intervention, 0)
+	s.windows.Bind(potID, intervention, startSequence)
 	return incident, nil
 }
 
